@@ -1,0 +1,309 @@
+<body>
+  <header style="background-color:#004d40; color:#fff; padding:1rem; text-align:center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <h1>Carpool App Smoke Test</h1>
+    <p style="margin:0.25rem 0 0;">Validating UI and Server Rendering</p>
+  </header>
+
+  <main style="max-width:600px; margin:2rem auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color:#263238;">
+    <section aria-labelledby="user-section" style="margin-bottom:2rem;">
+      <h2 id="user-section" style="border-bottom:2px solid #004d40; padding-bottom:0.5rem;">User Registration & Authentication</h2>
+      <form id="registration-form" aria-describedby="registration-desc" novalidate style="display:flex; flex-direction:column; gap:1rem;">
+        <p id="registration-desc" style="font-size:0.9rem; color:#555;">Register a new user to test authentication flows.</p>
+        <label for="username" style="font-weight:600;">Username</label>
+        <input type="text" id="username" name="username" required aria-required="true" autocomplete="username" placeholder="Enter username" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+        
+        <label for="email" style="font-weight:600;">Email</label>
+        <input type="email" id="email" name="email" required aria-required="true" autocomplete="email" placeholder="Enter email" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+        
+        <label for="password" style="font-weight:600;">Password</label>
+        <input type="password" id="password" name="password" required aria-required="true" autocomplete="new-password" placeholder="Enter password" minlength="8" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+        
+        <button type="submit" style="background-color:#00796b; color:#fff; border:none; padding:0.75rem; border-radius:4px; cursor:pointer; font-weight:600;">Register</button>
+        <div id="registration-feedback" role="alert" aria-live="polite" style="margin-top:0.5rem; min-height:1.25rem; font-size:0.9rem;"></div>
+      </form>
+    </section>
+
+    <section aria-labelledby="ride-section" style="margin-bottom:2rem;">
+      <h2 id="ride-section" style="border-bottom:2px solid #004d40; padding-bottom:0.5rem;">Create & Search Rides</h2>
+      <form id="ride-form" aria-describedby="ride-desc" novalidate style="display:flex; flex-direction:column; gap:1rem;">
+        <p id="ride-desc" style="font-size:0.9rem; color:#555;">Post a ride offer or search for rides.</p>
+        
+        <fieldset style="border:none; padding:0; margin:0;">
+          <legend style="font-weight:600; margin-bottom:0.5rem;">Ride Type</legend>
+          <label>
+            <input type="radio" name="rideType" value="offer" checked /> Offer Ride
+          </label>
+          <label style="margin-left:1rem;">
+            <input type="radio" name="rideType" value="search" /> Search Ride
+          </label>
+        </fieldset>
+
+        <label for="origin" style="font-weight:600;">Origin</label>
+        <input type="text" id="origin" name="origin" required aria-required="true" placeholder="Enter origin location" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+
+        <label for="destination" style="font-weight:600;">Destination</label>
+        <input type="text" id="destination" name="destination" required aria-required="true" placeholder="Enter destination location" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+
+        <label for="date" style="font-weight:600;">Date</label>
+        <input type="date" id="date" name="date" required aria-required="true" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+
+        <label for="time" style="font-weight:600;">Time</label>
+        <input type="time" id="time" name="time" required aria-required="true" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+
+        <div id="offer-only-fields" style="display:flex; flex-direction:column; gap:1rem;">
+          <label for="seats" style="font-weight:600;">Available Seats</label>
+          <input type="number" id="seats" name="seats" min="1" max="10" value="1" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+
+          <label for="price" style="font-weight:600;">Price (optional)</label>
+          <input type="number" id="price" name="price" min="0" step="0.01" placeholder="0.00" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+        </div>
+
+        <button type="submit" style="background-color:#00796b; color:#fff; border:none; padding:0.75rem; border-radius:4px; cursor:pointer; font-weight:600;">Submit</button>
+        <div id="ride-feedback" role="alert" aria-live="polite" style="margin-top:0.5rem; min-height:1.25rem; font-size:0.9rem;"></div>
+      </form>
+    </section>
+
+    <section aria-labelledby="notifications-section" style="margin-bottom:2rem;">
+      <h2 id="notifications-section" style="border-bottom:2px solid #004d40; padding-bottom:0.5rem;">Real-time Notifications</h2>
+      <div id="notifications" aria-live="polite" style="background:#e0f2f1; border:1px solid #004d40; border-radius:4px; padding:1rem; min-height:4rem; font-size:0.9rem; color:#004d40;">
+        No notifications yet.
+      </div>
+    </section>
+
+    <section aria-labelledby="messaging-section" style="margin-bottom:2rem;">
+      <h2 id="messaging-section" style="border-bottom:2px solid #004d40; padding-bottom:0.5rem;">In-App Messaging</h2>
+      <div id="chat-container" style="display:flex; flex-direction:column; gap:0.5rem; border:1px solid #ccc; border-radius:4px; padding:1rem; max-height:200px; overflow-y:auto; background:#fafafa;">
+        <div id="chat-messages" aria-live="polite" style="font-size:0.9rem; color:#263238;"></div>
+      </div>
+      <form id="chat-form" style="margin-top:0.5rem; display:flex; gap:0.5rem;" aria-label="Send message form">
+        <input type="text" id="chat-input" name="chat-input" placeholder="Type a message" aria-label="Message input" required style="flex-grow:1; padding:0.5rem; border:1px solid #ccc; border-radius:4px;" />
+        <button type="submit" style="background-color:#00796b; color:#fff; border:none; padding:0.5rem 1rem; border-radius:4px; cursor:pointer;">Send</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="rating-section" style="margin-bottom:2rem;">
+      <h2 id="rating-section" style="border-bottom:2px solid #004d40; padding-bottom:0.5rem;">Rating & Review</h2>
+      <form id="rating-form" aria-describedby="rating-desc" novalidate style="display:flex; flex-direction:column; gap:1rem;">
+        <p id="rating-desc" style="font-size:0.9rem; color:#555;">Rate your ride experience.</p>
+        <label for="rating" style="font-weight:600;">Rating</label>
+        <select id="rating" name="rating" required aria-required="true" style="padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+          <option value="" disabled selected>Select rating</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Very Good</option>
+          <option value="3">3 - Good</option>
+          <option value="2">2 - Fair</option>
+          <option value="1">1 - Poor</option>
+        </select>
+
+        <label for="review" style="font-weight:600;">Review (optional)</label>
+        <textarea id="review" name="review" rows="3" placeholder="Write your review here..." style="padding:0.5rem; border:1px solid #ccc; border-radius:4px; resize:vertical;"></textarea>
+
+        <button type="submit" style="background-color:#00796b; color:#fff; border:none; padding:0.75rem; border-radius:4px; cursor:pointer; font-weight:600;">Submit Review</button>
+        <div id="rating-feedback" role="alert" aria-live="polite" style="margin-top:0.5rem; min-height:1.25rem; font-size:0.9rem;"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer style="background-color:#004d40; color:#fff; text-align:center; padding:1rem; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <small>© 2024 Carpool App Smoke Test - UI & Server Rendering Validation</small>
+  </footer>
+
+  <style>
+    /* Focus styles for accessibility */
+    input:focus, select:focus, textarea:focus, button:focus {
+      outline: 3px solid #00796b;
+      outline-offset: 2px;
+    }
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      main {
+        margin: 1rem;
+      }
+      form {
+        gap: 0.75rem;
+      }
+    }
+  </style>
+
+  <script>
+    (function() {
+      // Utility: sanitize text to prevent XSS in chat messages and notifications
+      function sanitize(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Registration form handling
+      const registrationForm = document.getElementById('registration-form');
+      const registrationFeedback = document.getElementById('registration-feedback');
+
+      registrationForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        registrationFeedback.textContent = '';
+        const username = registrationForm.username.value.trim();
+        const email = registrationForm.email.value.trim();
+        const password = registrationForm.password.value;
+
+        if (!username || !email || !password) {
+          registrationFeedback.textContent = 'Please fill in all required fields.';
+          registrationFeedback.style.color = 'red';
+          return;
+        }
+        if (password.length < 8) {
+          registrationFeedback.textContent = 'Password must be at least 8 characters.';
+          registrationFeedback.style.color = 'red';
+          return;
+        }
+        // Simulate server registration success
+        registrationFeedback.textContent = 'Registration successful!';
+        registrationFeedback.style.color = 'green';
+        registrationForm.reset();
+      });
+
+      // Ride form handling
+      const rideForm = document.getElementById('ride-form');
+      const rideFeedback = document.getElementById('ride-feedback');
+      const offerOnlyFields = document.getElementById('offer-only-fields');
+      const rideTypeRadios = rideForm.elements['rideType'];
+
+      function toggleOfferFields() {
+        const selected = Array.from(rideTypeRadios).find(r => r.checked).value;
+        if (selected === 'offer') {
+          offerOnlyFields.style.display = 'flex';
+          offerOnlyFields.style.flexDirection = 'column';
+          rideForm.seats.required = true;
+          rideForm.price.required = false;
+        } else {
+          offerOnlyFields.style.display = 'none';
+          rideForm.seats.required = false;
+          rideForm.price.required = false;
+        }
+      }
+
+      Array.from(rideTypeRadios).forEach(radio => {
+        radio.addEventListener('change', toggleOfferFields);
+      });
+      toggleOfferFields();
+
+      rideForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        rideFeedback.textContent = '';
+        const origin = rideForm.origin.value.trim();
+        const destination = rideForm.destination.value.trim();
+        const date = rideForm.date.value;
+        const time = rideForm.time.value;
+        const rideType = Array.from(rideTypeRadios).find(r => r.checked).value;
+
+        if (!origin || !destination || !date || !time) {
+          rideFeedback.textContent = 'Please fill in all required fields.';
+          rideFeedback.style.color = 'red';
+          return;
+        }
+
+        if (rideType === 'offer') {
+          const seats = rideForm.seats.value;
+          if (!seats || seats < 1) {
+            rideFeedback.textContent = 'Please specify at least 1 available seat.';
+            rideFeedback.style.color = 'red';
+            return;
+          }
+        }
+
+        // Simulate server response
+        rideFeedback.textContent = rideType === 'offer' ? 'Ride offer posted successfully!' : 'Ride search submitted!';
+        rideFeedback.style.color = 'green';
+        rideForm.reset();
+        toggleOfferFields();
+      });
+
+      // Notifications simulation
+      const notificationsContainer = document.getElementById('notifications');
+      let notificationCount = 0;
+
+      function addNotification(message) {
+        notificationCount++;
+        const msg = sanitize(message);
+        if (notificationCount === 1) {
+          notificationsContainer.textContent = '';
+        }
+        const p = document.createElement('p');
+        p.textContent = msg;
+        notificationsContainer.appendChild(p);
+      }
+
+      // Simulate receiving notifications every 15 seconds
+      const sampleNotifications = [
+        'New ride request received.',
+        'Your ride offer has been confirmed.',
+        'Ride cancellation notice received.',
+        'New message from passenger.',
+        'Driver updated the ride details.'
+      ];
+      setInterval(() => {
+        const msg = sampleNotifications[Math.floor(Math.random() * sampleNotifications.length)];
+        addNotification(msg);
+      }, 15000);
+
+      // In-app messaging
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatMessages = document.getElementById('chat-messages');
+
+      chatForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        // Append user message
+        const userMsg = document.createElement('div');
+        userMsg.style.textAlign = 'right';
+        userMsg.style.marginBottom = '0.25rem';
+        userMsg.innerHTML = `<strong>You:</strong> ${sanitize(message)}`;
+        chatMessages.appendChild(userMsg);
+
+        chatInput.value = '';
+        chatInput.focus();
+
+        // Simulate driver/passenger reply after 1.5 seconds
+        setTimeout(() => {
+          const replies = [
+            'Thanks for your message!',
+            'I will confirm shortly.',
+            'Please wait a moment.',
+            'Got it, thanks!',
+            'Looking forward to the ride!'
+          ];
+          const replyText = replies[Math.floor(Math.random() * replies.length)];
+          const replyMsg = document.createElement('div');
+          replyMsg.style.textAlign = 'left';
+          replyMsg.style.marginBottom = '0.25rem';
+          replyMsg.innerHTML = `<strong>Partner:</strong> ${sanitize(replyText)}`;
+          chatMessages.appendChild(replyMsg);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 1500);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      });
+
+      // Rating & Review form handling
+      const ratingForm = document.getElementById('rating-form');
+      const ratingFeedback = document.getElementById('rating-feedback');
+
+      ratingForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        ratingFeedback.textContent = '';
+        const rating = ratingForm.rating.value;
+        if (!rating) {
+          ratingFeedback.textContent = 'Please select a rating.';
+          ratingFeedback.style.color = 'red';
+          return;
+        }
+        // Simulate server submission success
+        ratingFeedback.textContent = 'Thank you for your review!';
+        ratingFeedback.style.color = 'green';
+        ratingForm.reset();
+      });
+    })();
+  </script>
+</body>
